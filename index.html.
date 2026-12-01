@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fundación FARO. Iluminamos caminos, transformamos vidas.">
+  <title>Fundación FARO | Monteros, Tucumán</title>
+  <style>
+    :root {
+      --azul: #123b68;
+      --verde: #39845e;
+      --dorado: #d6a642;
+      --claro: #f5f8fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #263746;
+      line-height: 1.6;
+      background: white;
+    }
+
+    header {
+      background: var(--azul);
+      color: white;
+      padding: 22px 6%;
+      text-align: center;
+    }
+
+    header h1 { margin: 0; font-size: 34px; }
+    header p { margin: 4px 0; }
+
+    nav {
+      background: #fff;
+      padding: 14px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 8px #0001;
+      z-index: 2;
+    }
+
+    nav a {
+      color: var(--azul);
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 12px;
+    }
+
+    .portada {
+      background: linear-gradient(120deg, #123b68, #39845e);
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
+
+    .portada h2 { font-size: 38px; margin: 0 0 12px; }
+    .portada p { font-size: 19px; }
+
+    .seccion {
+      max-width: 1050px;
+      margin: auto;
+      padding: 55px 22px;
+    }
+
+    .seccion h2 {
+      color: var(--azul);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta {
+      background: var(--claro);
+      padding: 24px;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--dorado);
+    }
+
+    .tarjeta h3 { color: var(--verde); }
+
+    .destacado {
+      background: #edf4f0;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    footer {
+      background: var(--azul);
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    @media (max-width: 600px) {
+      nav a { display: inline-block; margin: 5px; }
+      .portada h2 { font-size: 29px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FARO</h1>
+    <p>Fundación de Apoyo y Recursos Operativos</p>
+    <p>Monteros · Tucumán</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#donaciones">Donaciones</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="portada" id="inicio">
+    <h2>Iluminamos caminos, transformamos vidas</h2>
+    <p>Una mano que acompaña, una oportunidad que transforma.</p>
+  </section>
+
+  <section class="seccion" id="nosotros">
+    <h2>¿Quiénes somos?</h2>
+    <p>
+      Somos una fundación comprometida con el bienestar de nuestra comunidad
+      en Monteros, Tucumán. Acompañamos y brindamos asistencia social a
+      personas y familias en situación de vulnerabilidad, con especial
+      atención a las personas con discapacidad y sus familias.
+    </p>
+    <p>
+      Trabajamos por la inclusión, la igualdad de oportunidades, los derechos
+      y la dignidad de cada persona.
+    </p>
+  </section>
+
+  <section class="seccion" id="actividades">
+    <h2>Nuestro trabajo</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>Inclusión y discapacidad</h3>
+        <p>Orientación y acompañamiento para facilitar el acceso a derechos y recursos.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Ayuda social</h3>
+        <p>Asistencia y acompañamiento a familias y personas que lo necesitan.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Trabajo comunitario</h3>
+        <p>Promovemos la solidaridad, la participación y la cooperación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="destacado" id="donaciones">
+    <h2>Tu colaboración puede transformar vidas</h2>
+    <p>Próximamente compartiremos nuestros medios de donación.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Trabajamos en red</h2>
+    <p>
+      Promovemos vínculos y acuerdos de cooperación con municipalidades,
+      comunas, organismos públicos, empresas, instituciones educativas
+      y organizaciones de la sociedad civil.
+    </p>
+  </section>
+
+  <footer id="contacto">
+    <h2>Fundación FARO</h2>
+    <p>Monteros, Tucumán, Argentina</p>
+    <p>Iluminamos caminos, transformamos vidas.</p>
+    <p>Contacto: próximamente</p>
+  </footer>
+
+</body>
+</html>
