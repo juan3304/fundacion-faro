@@ -461,7 +461,16 @@ footer a {
 
   <p>© Fundación FARO - Todos los derechos reservados.</p>
 </footer>
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
+  const SUPABASE_URL = 'https://hqmqllzyzhzgwitzprid.supabase.co'
+  const SUPABASE_KEY = 'sb_publishable_5jSp8xoD0PJuSCuUD20m0Q_4VbW6Xd7'
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+  window.supabaseClient = supabase
+</script>
 
 </body>
 </html>
