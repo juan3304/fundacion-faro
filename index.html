@@ -7,125 +7,252 @@
 <meta name="description" content="Fundación FARO - Iluminamos caminos, transformamos vidas.">
 <title>Fundación FARO | Monteros, Tucumán</title>
 <style>
+
 :root {
   --azul:#123b68;
+  --azul-oscuro:#0b2949;
   --verde:#39845e;
   --dorado:#d6a642;
   --claro:#f5f8fb;
+  --blanco:#ffffff;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   color:#263746;
   line-height:1.7;
+  background:#ffffff;
 }
+
 header {
-  background:white;
-  padding:15px 5%;
+  background:linear-gradient(135deg,#ffffff,#f3f7fa);
+  padding:22px 5%;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:22px;
-  border-bottom:4px solid var(--dorado);
+  gap:25px;
+  border-bottom:5px solid var(--dorado);
 }
+
 .logo {
-  width:125px;
-  height:125px;
+  width:135px;
+  height:135px;
   object-fit:contain;
 }
-.identidad {text-align:left}
+
+.identidad {
+  text-align:left;
+}
+
 .identidad h1 {
   color:var(--azul);
-  font-size:32px;
+  font-size:36px;
   margin:0;
-  letter-spacing:3px;
+  letter-spacing:4px;
 }
+
 .identidad p {
-  margin:0;
+  margin:2px 0;
   color:var(--verde);
   font-weight:bold;
 }
+
 nav {
-  background:var(--azul);
-  padding:13px;
+  background:var(--azul-oscuro);
+  padding:15px 10px;
   text-align:center;
   position:sticky;
   top:0;
-  z-index:5;
+  z-index:10;
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
 }
+
 nav a {
   color:white;
   text-decoration:none;
   font-weight:bold;
-  margin:0 13px;
+  display:inline-block;
+  margin:3px 7px;
+  padding:8px 15px;
+  border-radius:25px;
+  transition:.25s;
 }
-nav a:hover {color:#f2cf75}
+
+nav a:hover {
+  background:var(--verde);
+  color:white;
+}
+
 .portada {
-  background:linear-gradient(120deg,#123b68,#39845e);
+  background:linear-gradient(120deg,rgba(11,41,73,.96),rgba(57,132,94,.90));
   color:white;
   text-align:center;
-  padding:90px 20px;
+  padding:110px 20px;
 }
+
 .portada h2 {
-  font-size:40px;
+  font-size:44px;
   line-height:1.2;
-  margin:0 0 15px;
+  margin:0 0 18px;
 }
-.portada p {font-size:20px}
+
+.portada p {
+  font-size:21px;
+  max-width:750px;
+  margin:15px auto;
+}
+
 .boton {
   display:inline-block;
   background:var(--dorado);
   color:#173653;
-  padding:12px 25px;
-  border-radius:7px;
+  padding:14px 29px;
+  border-radius:30px;
   text-decoration:none;
   font-weight:bold;
-  margin-top:15px;
+  margin-top:20px;
+  transition:.25s;
 }
+
+.boton:hover {
+  background:#f0c967;
+  transform:translateY(-2px);
+}
+
 .seccion {
-  max-width:1100px;
+  max-width:1150px;
   margin:auto;
-  padding:60px 25px;
+  padding:75px 25px;
 }
+
 .seccion h2 {
   color:var(--azul);
   text-align:center;
-  margin-bottom:28px;
-  font-size:30px;
+  margin-bottom:30px;
+  font-size:32px;
 }
+
+.seccion > p {
+  max-width:850px;
+  margin:15px auto 25px;
+  text-align:center;
+}
+
 .tarjetas {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:22px;
+  gap:25px;
+  margin-top:30px;
 }
+
 .tarjeta {
-  background:var(--claro);
-  padding:25px;
-  border-radius:12px;
-  border-bottom:4px solid var(--dorado);
+  background:var(--blanco);
+  padding:28px;
+  border-radius:16px;
+  border-bottom:5px solid var(--dorado);
+  box-shadow:0 5px 20px rgba(18,59,104,.09);
+  transition:.25s;
 }
-.tarjeta h3 {color:var(--verde)}
+
+.tarjeta:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(18,59,104,.15);
+}
+
+.tarjeta h3 {
+  color:var(--verde);
+  margin-top:0;
+}
+
 .destacado {
   background:#edf4f0;
   text-align:center;
-  padding:50px 20px;
+  padding:65px 20px;
 }
+
+.destacado h2 {
+  color:var(--azul);
+  font-size:32px;
+}
+
 footer {
-  background:var(--azul);
+  background:linear-gradient(135deg,var(--azul-oscuro),var(--azul));
   color:white;
   text-align:center;
-  padding:35px 15px;
+  padding:50px 20px;
 }
+
+footer h2 {
+  color:#f0c967;
+}
+
+footer a {
+  color:#f0c967;
+}
+
 @media(max-width:600px) {
-  header {flex-direction:column;gap:5px;text-align:center}
-  .logo {width:105px;height:105px}
-  .identidad {text-align:center}
-  .identidad h1 {font-size:27px}
-  nav a {display:inline-block;margin:5px 8px}
-  .portada {padding:65px 18px}
-  .portada h2 {font-size:30px}
+  header {
+    flex-direction:column;
+    gap:8px;
+    text-align:center;
+  }
+
+  .logo {
+    width:110px;
+    height:110px;
+  }
+
+  .identidad {
+    text-align:center;
+  }
+
+  .identidad h1 {
+    font-size:29px;
+  }
+
+  nav {
+    padding:10px 5px;
+  }
+
+  nav a {
+    margin:3px;
+    padding:7px 10px;
+    font-size:14px;
+  }
+
+  .portada {
+    padding:75px 18px;
+  }
+
+  .portada h2 {
+    font-size:32px;
+  }
+
+  .portada p {
+    font-size:18px;
+  }
+
+  .seccion {
+    padding:50px 18px;
+  }
+
+  .seccion h2 {
+    font-size:27px;
+  }
+
+  .tarjetas {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
