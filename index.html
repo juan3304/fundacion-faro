@@ -273,6 +273,7 @@ footer a {
   <a href="#actividades">Actividades</a>
   <a href="#donaciones">Donaciones</a>
   <a href="#contacto">Contacto</a>
+  <a href="#admin">Administración</a>
 </nav>
 
 <section class="portada" id="inicio">
@@ -435,7 +436,27 @@ footer a {
 </section>
 
 
-<footer id="contacto">
+  <footer 
+<section id="admin" class="seccion">
+  <h2>Acceso a Administración</h2>
+  <div class="tarjeta" style="max-width:450px;margin:auto;">
+    <form id="formAdmin">
+      <label for="emailAdmin">Correo electrónico</label>
+      <input type="email" id="emailAdmin" required
+        placeholder="Tu correo institucional"
+        style="width:100%;padding:12px;margin:8px 0 16px;">
+
+      <label for="passwordAdmin">Contraseña</label>
+      <input type="password" id="passwordAdmin" required
+        placeholder="Tu contraseña"
+        style="width:100%;padding:12px;margin:8px 0 16px;">
+
+      <button type="submit" class="boton">Ingresar</button>
+      <p id="mensajeAdmin"></p>
+    </form>
+  </div>
+</section>
+    id="contacto">
   <h2>Contactate con Fundación FARO</h2>
 
   <p>
@@ -461,6 +482,7 @@ footer a {
 
   <p>© Fundación FARO - Todos los derechos reservados.</p>
 </footer>
+
 <script type="module">
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
@@ -468,9 +490,48 @@ footer a {
   const SUPABASE_KEY = 'sb_publishable_5jSp8xoD0PJuSCuUD20m0Q_4VbW6Xd7'
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
-
   window.supabaseClient = supabase
+
+  const formulario = document.getElementById('formAdmin')
+  const mensaje = document.getElementById('mensajeAdmin')
+
+  if (!formulario || !mensaje) {
+  console.error('No se encontró el formulario de administración.')
+} else {
+  formulario.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    mensaje.textContent = 'Verificando acceso...'
+
+    const email = document.getElementById('emailAdmin').value
+    const password = document.getElementById('passwordAdmin').value
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    })
+
+    if (error) {
+      mensaje.textContent = 'No se pudo iniciar sesión. Revisá tus datos.'
+      return
+    }
+
+    const { data: perfil, error: errorPerfil } = await supabase
+      .from('perfiles')
+      .select('rol')
+      .eq('id', data.user.id)
+      .single()
+
+    if (errorPerfil || perfil.rol !== 'administrador') {
+      await supabase.auth.signOut()
+      mensaje.textContent = 'Este usuario no tiene permisos de administrador.'
+      return
+    }
+
+    mensaje.textContent = '¡Bienvenido a la administración de FARO!'
+  })
+  }
 </script>
+
 
 </body>
 </html>
